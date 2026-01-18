@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation VM - SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navigation fixe -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="virtualisation.html">Virtualisation</a></li>
+                <li class="nav-item"><a class="nav-link active" href="installation.html">Installation VM</a></li>
+                <li class="nav-item"><a class="nav-link" href="configuration.html">Configuration</a></li>
+                <li class="nav-item"><a class="nav-link" href="serveur.html">Serveur Web</a></li>
+                <li class="nav-item"><a class="nav-link" href="deploiement.html">Déploiement</a></li>
+                <li class="nav-item"><a class="nav-link" href="conclusion.html">Conclusion</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenu principal -->
+<main class="container mt-5 pt-4">
+    <header class="mb-4">
+        <h1>Installation de la machine virtuelle</h1>
+        <p class="lead">Paramètres techniques et justifications des choix</p>
+    </header>
+
+    <section class="mb-5">
+        <h2>4. Forme et lieu de sauvegarde de la machine virtuelle</h2>
+
+        <p>
+            Dans VirtualBox, une machine virtuelle est composée de plusieurs fichiers qui travaillent ensemble :
+        </p>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Fichiers principaux</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <strong>Ubuntu-22.04</strong> : fichier de configuration principal qui définit tous les paramètres
+                                matériels comme la quantité de RAM, le nombre de processeurs, les réglages réseau et les périphériques connectés.
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Vm_1.0</strong> : disque dur virtuel qui contient l'intégralité du système d'exploitation Ubuntu,
+                                les programmes installés et tous les fichiers personnels, comme le serait un vrai disque dur.
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Ubuntu-22.04.nvram</strong> : conserve les paramètres du BIOS de la machine virtuelle,
+                                tels que l'ordre de démarrage et la configuration matérielle de base.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Fichiers supplémentaires</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <strong>Ubuntu-22.04.vbox-prev</strong> : sauvegarde automatique de l'ancien fichier de configuration,
+                                permettant de restaurer les paramètres en cas de problème avec la configuration actuelle.
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Dossier Snapshots</strong> : stocke les instantanés de la machine, c'est-à-dire des copies
+                                complètes de l'état du système à un moment donné, permettant de revenir en arrière si nécessaire.
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Dossier Logs</strong> : contient les journaux d'activité qui enregistrent tout ce qui se passe
+                                lors de l'exécution de la machine virtuelle, utiles pour résoudre d'éventuels problèmes techniques.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            <strong>Emplacement sur le PC hôte :</strong>
+            <code>C:\Users\noela\VirtualBox VMs\Ubuntu-22.04</code>
+        </div>
+
+        <div class="text-center my-4">
+            <img src="assets/images/img-1.1.png" alt="Capture d'écran du dossier VirtualBox VMs" class="img-fluid rounded border">
+            <p class="text-muted mt-2">Dossier VirtualBox VMs avec les fichiers de configuration et disque virtuel</p>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h2>5. Explication et justification des choix techniques</h2>
+
+        <div class="accordion" id="accordionChoix">
+            <!-- RAM -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingRAM">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRAM">
+                        <strong>5.1. Mémoire RAM allouée : 3 Go (3072 Mo)</strong>
+                    </button>
+                </h3>
+                <div id="collapseRAM" class="accordion-collapse collapse show" data-bs-parent="#accordionChoix">
+                    <div class="accordion-body">
+                        <p><strong>Choix possible :</strong> Entre 1 Go (minimum pour Ubuntu) et 4 Go (moitié de la RAM du PC hôte).</p>
+                        <p><strong>Justification :</strong> Le PC hôte dispose de 8 Go de RAM, dont environ 1,5 Go sont utilisés par le GPU intégré en mémoire partagée.
+                            Allouer 3 Go à la VM garantit un fonctionnement fluide d'Ubuntu tout en laissant suffisamment de mémoire à Windows 11.</p>
+                        <div class="text-center">
+                            <img src="assets/images/img-1.2.png" alt="Configuration RAM VirtualBox - 3072 Mo" class="img-fluid rounded border" style="max-height: 300px;">
+                            <p class="text-muted mt-2">Configuration de la mémoire RAM dans VirtualBox</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processeurs -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingCPU">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCPU">
+                        <strong>5.2. Processeurs virtuels (vCPU) : 2</strong>
+                    </button>
+                </h3>
+                <div id="collapseCPU" class="accordion-collapse collapse" data-bs-parent="#accordionChoix">
+                    <div class="accordion-body">
+                        <p><strong>Choix possible :</strong> 1 à 4 vCPU en fonction du nombre de cœurs physiques.</p>
+                        <p><strong>Justification :</strong> Le processeur du PC hôte est un AMD Ryzen à 6 cœurs physiques. Allouer 2 vCPU permet de maintenir un équilibre
+                            entre les performances de la VM et la réactivité du système hôte. Cette configuration convient parfaitement au multitâche sous Ubuntu
+                            (serveur web, outils de développement).</p>
+                        <div class="text-center">
+                            <img src="assets/images/img-1.3.png" alt="Configuration processeurs VirtualBox - 2 vCPU" class="img-fluid rounded border" style="max-height: 300px;">
+                            <p class="text-muted mt-2">Configuration des processeurs dans VirtualBox</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disque -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingDisque">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisque">
+                        <strong>5.3. Disque dur virtuel : 40 Go en allocation dynamique</strong>
+                    </button>
+                </h3>
+                <div id="collapseDisque" class="accordion-collapse collapse" data-bs-parent="#accordionChoix">
+                    <div class="accordion-body">
+                        <p><strong>Choix possible :</strong> Disque de taille fixe ou dynamique, de 20 Go à 100 Go.</p>
+                        <p><strong>Justification :</strong> Le SSD du PC hôte a une capacité de 256 Go. Un disque de 40 Go en allocation dynamique permet d'installer
+                            Ubuntu 22.04 LTS (~20 Go), les outils de développement (Apache, WebStorm) et de conserver de l'espace pour les projets, tout en économisant
+                            l'espace disque physique tant que la VM n'en a pas besoin.</p>
+                        <div class="text-center">
+                            <img src="assets/images/img-1.4.png" alt="Configuration disque VirtualBox - 40 Go dynamique" class="img-fluid rounded border" style="max-height: 300px;">
+                            <p class="text-muted mt-2">Configuration du disque dur virtuel dans VirtualBox</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EFI -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingEFI">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEFI">
+                        <strong>5.4. Firmware EFI activé</strong>
+                    </button>
+                </h3>
+                <div id="collapseEFI" class="accordion-collapse collapse" data-bs-parent="#accordionChoix">
+                    <div class="accordion-body">
+                        <p><strong>Choix possible :</strong> BIOS legacy ou UEFI (EFI).</p>
+                        <p><strong>Justification :</strong> L'ordinateur hôte (Lenovo IdeaPad) utilise un firmware UEFI moderne. Ubuntu 22.04 LTS nécessite EFI pour une
+                            installation correcte. De plus, EFI offre des fonctionnalités avancées telles que le Secure Boot et le support des disques de plus de 2 To.</p>
+                        <div class="text-center">
+                            <img src="assets/images/img-1.4.png" alt="Configuration EFI VirtualBox - Activé" class="img-fluid rounded border" style="max-height: 300px;">
+                            <p class="text-muted mt-2">Activation de l'EFI dans les paramètres VirtualBox</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mémoire vidéo -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingVideo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVideo">
+                        <strong>5.5. Mémoire vidéo : 128 Mo</strong>
+                    </button>
+                </h3>
+                <div id="collapseVideo" class="accordion-collapse collapse" data-bs-parent="#accordionChoix">
+                    <div class="accordion-body">
+                        <p><strong>Choix possible :</strong> De 16 Mo (minimum) à 256 Mo (recommandé pour l'accélération 3D).</p>
+                        <p><strong>Justification :</strong> Avec seulement 3 Go de RAM totale allouée à la VM, 128 Mo constituent un compromis entre l'affichage confortable
+                            en résolution 1920x1080 et la préservation de la mémoire système pour les applications.</p>
+                        <div class="text-center">
+                            <img src="assets/images/img-1.5.png" alt="Configuration mémoire vidéo VirtualBox - 128 Mo" class="img-fluid rounded border" style="max-height: 300px;">
+                            <p class="text-muted mt-2">Configuration de la mémoire vidéo dans VirtualBox</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a href="virtualisation.html" class="btn btn-outline-primary">Précédent : Virtualisation</a>
+        <a href="configuration.html" class="btn btn-primary">Suivant : Configuration système</a>
+    </div>
+</main>
+
+<!-- Pied de page -->
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 text-md-start">
+                <p>Groupe : 102 - Binôme : 03</p>
+                <p>AL CHARANI Noël & FIVEL Nathan</p>
+                <p>Période B - 2025/2026</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
